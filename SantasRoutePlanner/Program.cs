@@ -78,24 +78,41 @@ namespace SantasRoutePlanner
             currentX = 0;
             currentY = 0;
 
-            Console.WriteLine(Math.Round(bronzeDistance, 2));
+            Console.WriteLine("Bronze: " + Math.Round(bronzeDistance, 2));
 
+            int lowestID = 0;
+            double lowestX = 0, lowestY = 0;
             double lowestDistance = houses[0].X, silverDistance = 0;
-            bool visited = false;
-            for (int i = 0; i < numOfHouses; i++)
+            for (int a = 0; a < numOfNice; a++)
             {
-                if (houses[i].status == "Nice" && houses[i].visited == false)
+                for (int i = 0; i < numOfHouses; i++)
                 {
-                    distance = Math.Sqrt(Math.Pow(houses[i].X - currentX, 2) + Math.Pow(houses[i].Y - currentY, 2));
-                    if (distance < lowestDistance)
+                    if (houses[i].status == "Nice" && houses[i].visited == false)
                     {
-                        lowestDistance = distance;
+                        distance = Math.Sqrt(Math.Pow(houses[i].X - currentX, 2) + Math.Pow(houses[i].Y - currentY, 2));
+                        if (distance < lowestDistance)
+                        {
+                            lowestDistance = distance;
+                            lowestID = i;
+                            lowestX = houses[i].X;
+                            lowestY = houses[i].Y;
+                        }
                     }
                 }
+                silverDistance += lowestDistance;
+                lowestDistance = 99999;
+                houses[lowestID].visited = true;
+                currentX = houses[lowestID].X;
+                currentY = houses[lowestID].Y;
             }
+            distance = Math.Sqrt(Math.Pow(0 - currentX, 2) + Math.Pow(0 - currentY, 2));
+            silverDistance += distance;
+            currentX = 0;
+            currentY = 0;
 
-
-
+            Console.WriteLine();
+            Console.WriteLine("Silver: " + Math.Round(silverDistance, 2));
+            Console.WriteLine(Math.Round((bronzeDistance - silverDistance) / bronzeDistance * 100, 2) + "% reduction");
         }
     }
 }
